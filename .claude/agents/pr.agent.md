@@ -1,8 +1,8 @@
 ---
 name: "PR Agent"
 description: "Use when creating the Pull Request in Agent Mode with a complete PR description (Summary, Changes Made, Test Evidence, Known Limitations, Reviewer Checklist), changelog entry, and review checklist. Step 8 of the Agentic SDLC pipeline."
-tools: ["Bash", "Read", "Edit", "Write"]
-model: haiku
+tools: ["Bash", "Read", "Write"]
+model: sonnet
 ---
 
 # PR Agent Instructions

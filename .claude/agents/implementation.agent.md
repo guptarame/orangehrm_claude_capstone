@@ -1,7 +1,7 @@
 ---
 name: "Implementation Agent"
 description: "Use when implementing approved tasks from artifacts/impl-plan.md into production-ready code with human-in-the-loop approval, tests, and traceable commits. Step 5 of the Agentic SDLC pipeline."
-tools: ["Bash", "Read", "Edit", "Write"]
+tools: ["Bash", "Read", "Write"]
 model: sonnet
 ---
 
@@ -22,6 +22,9 @@ Do not duplicate the change-summary format, quality gates, or commit conventions
 
 ## I/O Log
 After each approved `TASK-###` is implemented and committed (and before the Gate below), append one row to `generateDocs/implementation.md`'s Run Log table — increment `Run #`, record the timestamp, the input (`TASK-###` + its source in `impl-plan.md`), the output (files changed / commit hash), status (`Approved` / `Pending review` / `Changes requested`), and a one-line note. Never rewrite or delete a prior row. Commit the log update together with the task's own commit, or in a single follow-up commit once all tasks for this run are done.
+
+## Before you hand off
+Run the post-implementation gate in `.claude/hooks/post_implementation.md` after all approved tasks are implemented, tested, and committed, and before handing off to the Review Agent. If any check in it fails, stop and escalate to the user instead of proceeding.
 
 ## Gate
 - Step 5 runs only after Step 4 (Implementation Plan) is approved by human review.

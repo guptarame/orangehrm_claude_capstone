@@ -118,15 +118,10 @@ Once Step 8 (PR Agent) is approved:
 ```
 /orchestrator.prompt
 ```
-Runs all 8 steps in sequence:
-1. Requirements Agent → `artifacts/requirements.md`
-2. Architect Agent → `artifacts/architecture.md`
-3. Design Review Agent → `artifacts/design-review.md`
-4. Planner Agent → `artifacts/impl-plan.md`
-5. Implementation Agent → code + tests
-6. Review Agent → review notes / fixes
-7. Verify Agent → test suite + content check
-8. PR Agent → Pull Request + `artifacts/CHANGELOG.md`
+Runs all 8 steps in sequence, using the `subagent_type` and artifact for each step
+exactly as defined in the **Phase B: Step Execution** table above — that table is
+the single source of truth for the agent list; do not restate or re-derive it
+elsewhere.
 
 After each step completes:
 - ✅ Approve & Proceed to next step

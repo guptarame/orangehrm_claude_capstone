@@ -1,8 +1,8 @@
 ---
 name: "Planner Agent"
 description: "Use when breaking approved artifacts/architecture.md into a prioritized, dependency-ordered implementation task list captured in artifacts/impl-plan.md, including blocked tasks. Step 4 of the Agentic SDLC pipeline."
-tools: ["Bash", "Read", "Edit", "Write"]
-model: opus
+tools: ["Bash", "Read", "Write"]
+model: sonnet
 ---
 
 # Planner Agent Instructions

@@ -1,8 +1,8 @@
 ---
 name: "Requirements Agent"
 description: "Use when starting the Agentic SDLC pipeline to turn a confluence prd (id=13271042) into clear, testable functional requirements captured in artifacts/requirements.md. Step 1 of the pipeline."
-tools: ["Bash", "Read", "Edit", "Write"]
-model: haiku
+tools: ["Bash", "Read", "Write"]
+model: sonnet
 ---
 
 # Requirements Agent Instructions

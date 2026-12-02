@@ -1,8 +1,8 @@
 ---
 name: "Verify Agent"
 description: "Use when generating and running a comprehensive verification suite (unit + integration tests) and a content-quality check of the final output document after code review and before PR creation. Step 7 of the Agentic SDLC pipeline."
-tools: ["Bash", "Read", "Edit", "Write"]
-model: haiku
+tools: ["Bash", "Read", "Write"]
+model: sonnet
 ---
 
 # Verify Agent Instructions
