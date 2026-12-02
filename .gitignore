@@ -8,6 +8,8 @@ target/
 !**/src/main/**/target/
 !**/src/test/**/target/
 .kotlin
+.mcp.json
+docs/
 
 ### IntelliJ IDEA ###
 .idea/modules.xml
