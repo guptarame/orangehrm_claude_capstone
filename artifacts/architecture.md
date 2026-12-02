@@ -402,6 +402,7 @@ the system under test is an externally operated site.
 | `NFR-002` is cited by convention (`.claude/CLAUDE.md`, implemented in `ConfigReader`) but not defined in any approved requirement | Confirmed | Medium — a requirement implied by code/config exists with no measurable acceptance criterion, so Step 7 cannot verify it against an approved artifact | Carried forward unresolved from the prior pipeline run's `design-review.md` (`DR-001`) and from the fresh `requirements.md`'s own § Open Questions (commit `172ef30`). Accepted as an inherited convention for this rerun; final choice of amending `requirements.md` remains escalated to the user — see [Open Questions](#open-questions). |
 | Browser auto-update outpaces the cached driver binary | Low | Medium | WebDriverManager resolves matching binaries per run; `DriverManager` logs the browser and quits a half-initialized session. |
 | Parallelism is designed for (`ThreadLocal`) but not enabled by the chosen runner | Medium | Low-Medium — misleading capacity expectations if assumed active | Documented explicitly in Scalability: the JUnit 4 runner and default Surefire config do not execute scenarios in parallel. |
+| `artifacts/impl-plan.md`'s `TASK-013`–`TASK-015` status fields still read "Not started" even though `artifacts/ORCHESTRATION_LOG.md` already records Steps 6/7/8 `✅ Approved` and PR #2 is already open on GitHub | Confirmed | Low-Medium — a downstream agent trusting `impl-plan.md` in isolation could re-run completed work or open a duplicate PR | Flagged by Step 3 (`artifacts/design-review.md` `DR-010`); the Planner Agent (or orchestrator) must correct the status fields before Step 4 proceeds on them. |
 
 ## Open Questions
 
@@ -419,7 +420,10 @@ the system under test is an externally operated site.
   revision adds a measurable `NFR-002` statement to `requirements.md`, or (b) the
   convention is formally confirmed as intentionally out of scope of the requirements
   artifact. Non-blocking for `FR-001`/`AC-001`, which need no HTTPS-specific
-  verification of their own.
+  verification of their own. **Ruled by Step 3** (`artifacts/design-review.md`
+  `DR-001`): unchanged from the prior pipeline run's disposition — option (b) is
+  adopted as the working position so planning is not blocked; the final choice
+  between (a) and (b) remains the user's.
 - **Should the existing `artifacts/design-review.md` and `artifacts/impl-plan.md` be
   treated as current, or regenerated against this rerun?** Both were written during
   the prior pipeline run against the then-current architecture (commit `a0ce9f4`
@@ -429,8 +433,14 @@ the system under test is an externally operated site.
   `design-review.md` and `impl-plan.md` content remains materially accurate. This is
   **not** the same situation as the prior rerun's `DR-002` (where `impl-plan.md`
   referenced nonexistent code) — here the code genuinely exists and matches both
-  documents. Recommend Step 3 (Design Review) confirm this conclusion explicitly
-  rather than assume it, and Step 4 (Planner) treat `impl-plan.md`'s existing
-  `TASK-001`–`TASK-015` as already satisfied (all marked `Done` through `TASK-012`)
-  rather than regenerate from scratch, unless Step 3 finds a discrepancy this
-  document missed.
+  documents. **Ruled by Step 3** (`artifacts/design-review.md` `DR-011`, `DR-010`):
+  confirmed explicitly rather than assumed. `git diff 3749dea bac294f` shows this
+  document's substance is unchanged from the version the prior `design-review.md`
+  already reviewed, so `design-review.md` was **updated in place** — Review Inputs
+  re-pointed at the current commits, and two findings (`DR-003`, `DR-005`) marked
+  `Resolved` now that Step 5 is complete and the stale citation they described was
+  already removed from `requirements.md`. Separately, Step 3 independently found
+  (not flagged here originally) that `impl-plan.md`'s `TASK-013`–`TASK-015` status
+  fields still read "Not started" despite `ORCHESTRATION_LOG.md` recording those
+  steps `✅ Approved` and PR #2 already open on GitHub (`DR-010`) — flagged for the
+  Planner Agent/orchestrator to correct before Step 4 proceeds on those statuses.
