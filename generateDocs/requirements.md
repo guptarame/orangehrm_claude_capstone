@@ -18,3 +18,4 @@ produced (Output) on each pipeline run.
 | Run # | Timestamp | Input (source) | Output (artifact / IDs) | Status | Notes |
 | --- | --- | --- | --- | --- | --- |
 | 1 | 2026-11-24 23:12 | Confluence PRD id=13271042 | `artifacts/requirements.md` — FR-001/AC-001 (commit `c018952`) | Approved | Fresh rerun on `test/pipeline-rerun`; re-derived content came out identical to the prior run. |
+| 2 | 2026-12-02 20:19 | Confluence PRD id=13271042 | `artifacts/requirements.md` — FR-001/AC-001 | Pending review | Pipeline restart on `test/pipeline-rerun`; re-fetched PRD live via Confluence REST API (not from prior superseded artifacts) and re-derived requirements.md from scratch. |
