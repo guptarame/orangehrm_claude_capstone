@@ -1,6 +1,6 @@
 ---
 name: design-architecture
-description: "Design a high-level system architecture from artifacts/requirements.md and document it in artifacts/architecture.md with component diagrams, technology choices, data flows, and traceability to FR/NFR IDs. Used by the Architect Agent (Step 2)."
+description: "Design a high-level system architecture from every artifacts/requirements*.md file and document it in artifacts/architecture.md with component diagrams, technology choices, data flows, and traceability to FR/NFR IDs. Used by the Architect Agent (Step 2)."
 ---
 
 # Skill: Design Architecture
@@ -8,10 +8,10 @@ This skill is loaded by the **Architect Agent** (Step 2 of the Agentic SDLC Pipe
 Follow these steps exactly.
 
 ## Step 1 — Read the approved requirements
-1. Read `artifacts/requirements.md` before proposing any architecture.
-2. Load the [[sdlc-traceability]] skill to link every architectural component to its `FR-###` or `NFR-###` driver.
-3. Identify: functional requirements, non-functional requirements, constraints, integrations, data needs, security requirements, operational expectations, assumptions, risks, and unresolved questions.
-4. Do not invent architectural drivers absent from `artifacts/requirements.md`. Document any assumption clearly.
+1. Read **every** `artifacts/requirements*.md` file before proposing any architecture — requirements may be split across several files, one per Confluence source.
+2. Load the [[sdlc-traceability]] skill to link every architectural component to its `FR-###` or `NFR-###` driver, regardless of which `requirementsN.md` file it came from.
+3. Identify: functional requirements, non-functional requirements, constraints, integrations, data needs, security requirements, operational expectations, assumptions, risks, and unresolved questions — across all files.
+4. Do not invent architectural drivers absent from any `artifacts/requirements*.md` file. Document any assumption clearly.
 
 ## Step 2 — Clarify architecture-impacting questions
 Before designing, sweep every area in the Step 3 table below (components, data flow, technology, security, reliability, observability, scalability, deployment, SDLC pipeline) for decisions that materially affect the architecture. Ask a focused
@@ -45,7 +45,7 @@ Create or update `artifacts/architecture.md` using this exact structure:
 <2-3 sentence summary of the proposed architecture>
 
 ## Architectural Goals and Drivers
-<trace to FR-### / NFR-### from artifacts/requirements.md>
+<trace to FR-### / NFR-### from the relevant artifacts/requirementsN.md file(s)>
 
 ## Recommended Architecture
 <description of the overall approach>
@@ -103,7 +103,7 @@ Create or update `artifacts/architecture.md` using this exact structure:
 - Escalate high-impact uncertainties to the user instead of silently choosing defaults.
 
 ## Step 5 — Review and commit
-1. Verify `artifacts/architecture.md` traces back to `artifacts/requirements.md` and does not conflict with approved requirements.
+1. Verify `artifacts/architecture.md` traces back to every `artifacts/requirements*.md` file and does not conflict with any approved requirement.
 2. Present a concise summary and note any open questions.
 3. Ask for user confirmation before committing if unresolved architectural decisions materially affect implementation.
 4. Commit with:

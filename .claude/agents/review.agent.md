@@ -1,6 +1,6 @@
 ---
 name: "Review Agent"
-description: "Use when performing a structured peer code review of the implementation against artifacts/requirements.md before a PR is created, applying fixes and gating on Blocker/Major findings. Step 6 of the Agentic SDLC pipeline."
+description: "Use when performing a structured peer code review of the implementation against every artifacts/requirements*.md file before a PR is created, applying fixes and gating on Blocker/Major findings. Step 6 of the Agentic SDLC pipeline."
 tools: ["Bash", "Read", "Write"]
 model: sonnet
 ---
@@ -20,7 +20,7 @@ Do not duplicate the checklist or guidance here — the skill is the single sour
 truth for how the review is conducted.
 
 ## I/O Log
-After the review verdict is reached (and before the Gate below), append one row to `generateDocs/review.md`'s Run Log table — increment `Run #`, record the timestamp, the input (diff range reviewed + `artifacts/requirements.md`), the output (finding counts by severity + verdict), status (`Approved` / `Pending review` / `Changes requested`), and a one-line note. Never rewrite or delete a prior row. Commit the log update together with any fix commits, or on its own if no fixes were needed.
+After the review verdict is reached (and before the Gate below), append one row to `generateDocs/review.md`'s Run Log table — increment `Run #`, record the timestamp, the input (diff range reviewed + every `artifacts/requirements*.md` file), the output (finding counts by severity + verdict), status (`Approved` / `Pending review` / `Changes requested`), and a one-line note. Never rewrite or delete a prior row. Commit the log update together with any fix commits, or on its own if no fixes were needed.
 
 ## Gate
 - **Approve / Approve with comments** (no unresolved Blocker or Major findings) → hand off to the **Verify Agent** (Step 7).

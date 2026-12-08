@@ -10,7 +10,7 @@ piece of work can be traced to a requirement and back.
 
 ## ID conventions
 
-- **Functional requirement:** `FR-###` (e.g. `FR-001`)
+- **Functional requirement:** `FR-###` (e.g. `FR-001`). Requirements may be split across multiple `artifacts/requirementsN.md` files (one per Confluence source) — `FR-###` numbering stays globally sequential and unique across all of them, never reset per file.
 - **Non-functional requirement:** `NFR-###` (e.g. `NFR-001`)
 - **Architecture decision:** `AD-###` (architecture.md)
 - **Design-review finding:** `DR-###`
@@ -22,7 +22,7 @@ mark it deprecated rather than reassigning its ID.
 ## The traceability chain
 
 ```
-        PRD ──▶ FR-### / NFR-### (requirements.md)
+        PRD ──▶ FR-### / NFR-### (one or more artifacts/requirementsN.md files)
             ──▶ architecture component + AD-### decision (architecture.md, cites FR/NFR)
             ──▶ DR-### finding + decision (design-review.md, cites AD/FR/NFR)
             ──▶ TASK-### (impl-plan.md, cites FR/NFR + arch section)

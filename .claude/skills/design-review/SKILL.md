@@ -9,7 +9,7 @@ Follow these steps exactly.
 
 ## Step 1 — Read the architecture
 1. Read `artifacts/architecture.md` before starting the review.
-2. Cross-check against `artifacts/requirements.md` when available.
+2. Cross-check against every `artifacts/requirements*.md` file when available.
 3. Load the [[sdlc-traceability]] skill to tie every finding to an architecture section and, where relevant, a `FR-###` or `NFR-###`.
 4. Do not assume the architecture is correct because it was produced by a prior agent.
 
@@ -61,7 +61,7 @@ Create or update `artifacts/design-review.md` using this exact structure:
 
 ## Review Inputs
 - `artifacts/architecture.md` (version / commit)
-- `artifacts/requirements.md` (version / commit)
+- each `artifacts/requirements*.md` file (version / commit)
 
 ## Findings
 | ID | Severity | Area | Finding | Impact | Recommendation | Decision | Status |

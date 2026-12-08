@@ -9,7 +9,7 @@ Follow these steps exactly.
 
 ## Step 1 — Read the approved architecture
 1. Read `artifacts/architecture.md` before creating any tasks.
-2. Cross-check against `artifacts/requirements.md` so planned work stays traceable to approved requirements.
+2. Cross-check against every `artifacts/requirements*.md` file so planned work stays traceable to approved requirements.
 3. Load the [[sdlc-traceability]] skill to assign `TASK-###` IDs and link each task to its `FR-###` / `NFR-###` and architecture section.
 4. Do not plan work for features or behaviors not supported by the approved architecture or requirements.
 
@@ -59,7 +59,7 @@ Create or update `artifacts/impl-plan.md` using this exact structure:
 
 ## Source References
 - Architecture: `artifacts/architecture.md`
-- Requirements: `artifacts/requirements.md`
+- Requirements: every `artifacts/requirements*.md` file
 
 ## Assumptions and Constraints
 - <assumption or constraint>
@@ -81,7 +81,7 @@ Create or update `artifacts/impl-plan.md` using this exact structure:
 TASK-### — <title>
 ```
 ## Step 6 — Review and commit
-1. Verify every task traces back to `artifacts/architecture.md` and, where relevant, to `artifacts/requirements.md`.
+1. Verify every task traces back to `artifacts/architecture.md` and, where relevant, to the specific `artifacts/requirementsN.md` file it originates from.
 2. Confirm the task order is dependency-safe and blocked tasks are labeled.
 3. Present a concise summary: highest-priority tasks, critical dependencies, blockers.
 4. Escalate unresolved planning decisions that materially affect scope or sequence to the user before committing.

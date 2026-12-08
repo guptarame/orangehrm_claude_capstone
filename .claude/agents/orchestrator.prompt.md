@@ -34,7 +34,7 @@ Invoke each step using the **Agent tool** with the exact `subagent_type` name be
 
 | Step | subagent_type | Expected artifact |
 |------|--------------|-------------------|
-| 1 | `Requirements Agent` | `artifacts/requirements.md` |
+| 1 | `Requirements Agent` | `artifacts/requirements*.md` (one file per Confluence source) |
 | 2 | `Architect Agent` | `artifacts/architecture.md` |
 | 3 | `Design Review Agent` | `artifacts/design-review.md` |
 | 4 | `Planner Agent` | `artifacts/impl-plan.md` |
@@ -189,13 +189,13 @@ Orchestrator: Pre-flight checks...
 
 Orchestrator: Invoking Requirements Agent (subagent_type: "Requirements Agent")...
 [Requirements Agent runs...]
-✅ artifacts/requirements.md created
+✅ artifacts/requirements1.md created
 
 ---
 
 ## Step 1 Review Gate: Requirements Agent
 
-**Artifact:** artifacts/requirements.md
+**Artifact:** artifacts/requirements1.md (and any artifacts/requirementsN.md for additional Confluence sources)
 
 **Summary:**
 - 1 functional requirement: 
@@ -284,7 +284,7 @@ The orchestrator maintains `ORCHESTRATION_LOG.md` in your repository:
 
 | Step | Agent | Status | Artifact | Started | Completed | Notes |
 |------|-------|--------|----------|---------|-----------|-------|
-| 1 | Requirements | ✅ Approved | artifacts/requirements.md | 2024-01-15 10:00 | 2024-01-15 10:15 | No changes requested |
+| 1 | Requirements | ✅ Approved | artifacts/requirements1.md | 2024-01-15 10:00 | 2024-01-15 10:15 | No changes requested |
 | 2 | Architect | ✅ Approved | artifacts/architecture.md | 2024-01-15 10:16 | 2024-01-15 10:45 | Requested: add event bus; 1 revision |
 | 3 | Design Review | in-progress | artifacts/design-review.md | 2024-01-15 10:46 | — | — |
 ```

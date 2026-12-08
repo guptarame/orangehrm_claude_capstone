@@ -8,7 +8,7 @@ This skill is loaded by the **PR Agent** (Step 8 of the Agentic SDLC Pipeline) t
 Follow these steps exactly.
 
 ## Step 1 — Establish PR context
-1. Read `artifacts/requirements.md` to collect all `FR-###` and `NFR-###` IDs, acceptance criteria, and traceability identifiers.
+1. Read every `artifacts/requirements*.md` file to collect all `FR-###` and `NFR-###` IDs, acceptance criteria, and traceability identifiers, across all sources.
 2. Load the [[sdlc-traceability]] skill to build the traceability matrix that goes into the PR description.
 3. Determine the source branch, target branch, and full change set:
    ```bash
@@ -39,7 +39,7 @@ Produce a description that fills in **all** required sections below, in this ord
 
 ## Reviewer Checklist
 <each item objective, independently verifiable, and tied to an acceptance criterion or quality gate>
-- [ ] Requirements in `artifacts/requirements.md` are met and traceable
+- [ ] Requirements in every `artifacts/requirements*.md` file are met and traceable
 - [ ] All tests pass with adequate coverage for critical paths
 - [ ] Security and error handling were reviewed; no secrets are committed
 - [ ] Changelog entry added and accurate

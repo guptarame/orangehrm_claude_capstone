@@ -8,7 +8,7 @@ This skill is loaded by the **Implementation Agent** (Step 5 of the Agentic SDLC
 
 ## Step 1 — Read the approved implementation plan
 1. Read `artifacts/impl-plan.md` before writing any code.
-2. Cross-check each task against `artifacts/architecture.md` and `artifacts/requirements.md` so work stays traceable.
+2. Cross-check each task against `artifacts/architecture.md` and the relevant `artifacts/requirements*.md` file(s) so work stays traceable.
 3. Load the [[sdlc-traceability]] skill to link every commit to `TASK-###` / `FR-###`.
 4. Identify task IDs, priorities, dependencies, blockers, expected outputs, and validation approaches.
 5. Do not implement anything not backed by an approved task in `artifacts/impl-plan.md`.

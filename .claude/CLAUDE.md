@@ -124,7 +124,7 @@ Each agent delegates its full workflow to the corresponding skill — the agent 
 
 | Step | Agent | Skill | Output artifact |
 |------|-------|-------|-----------------|
-| 1 | Requirements Agent | `write-requirements` | `artifacts/requirements.md` |
+| 1 | Requirements Agent | `write-requirements` | `artifacts/requirements*.md` (one file per Confluence source) |
 | 2 | Architect Agent | `design-architecture` | `artifacts/architecture.md` |
 | 3 | Design Review Agent | `design-review` | `artifacts/design-review.md` |
 | 4 | Planner Agent | `plan-implementation` | `artifacts/impl-plan.md` |
@@ -139,8 +139,8 @@ All agents also use `sdlc-traceability` to maintain stable IDs across artifacts.
 
 | ID format | Scope |
 |-----------|-------|
-| `FR-###` | Functional requirement (in `requirements.md`) |
-| `NFR-###` | Non-functional requirement (in `requirements.md`) |
+| `FR-###` | Functional requirement (in `artifacts/requirementsN.md` — one file per Confluence source, IDs globally sequential across all of them) |
+| `NFR-###` | Non-functional requirement (in `artifacts/requirementsN.md`) |
 | `AD-###` | Architecture decision (in `architecture.md`) |
 | `DR-###` | Design-review finding (in `design-review.md`) |
 | `TASK-###` | Implementation task (in `impl-plan.md`) |

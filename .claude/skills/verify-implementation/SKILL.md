@@ -1,13 +1,13 @@
 ---
 name: verify-implementation
-description: "Generate and run a comprehensive verification suite (unit + integration tests) and a content quality check of the final output document against artifacts/requirements.md. Used by the Verify Agent (Step 7) after Review has passed."
+description: "Generate and run a comprehensive verification suite (unit + integration tests) and a content quality check of the final output document against every artifacts/requirements*.md file. Used by the Verify Agent (Step 7) after Review has passed."
 ---
 
 # Skill: Verify Implementation
 This skill is loaded by the **Verify Agent** (Step 7 of the Agentic SDLC Pipeline) to confirm the implementation satisfies all agreed requirements through automated tests and a document quality check. Follow these steps exactly.
 
 ## Step 1 — Establish verification context
-1. Read `artifacts/requirements.md` to collect all `FR-###` and `NFR-###` IDs, acceptance criteria, and traceability identifiers.
+1. Read every `artifacts/requirements*.md` file to collect all `FR-###` and `NFR-###` IDs, acceptance criteria, and traceability identifiers, across all sources.
 2. Load the [[sdlc-traceability]] skill to map every test to the requirement it verifies.
 3. Identify the components, modules, and files that make up the current implementation, and the final output document to quality-check.
 4. Detect the project's language, test framework, runner, and existing test layout. Reuse established conventions — do not introduce a new framework without cause.
@@ -85,7 +85,7 @@ The actual command and actual output for the full suite run, each targeted per-r
 Per `TASK-###` implemented: changes made, a quality-check list against the task's own spec, and a Status line. Then a Code Quality Compliance subsection checking the diff against `.claude/rules/code-quality.md` and `.claude/rules/tests.md`.
 
 ## Document Quality Check
-Per upstream artifact (`requirements.md`, `architecture.md`, `design-review.md`, `impl-plan.md`): Status (Valid | Requires sync) and any pending sync task noted.
+Per upstream artifact (each `requirements*.md` file, `architecture.md`, `design-review.md`, `impl-plan.md`): Status (Valid | Requires sync) and any pending sync task noted.
 
 ## Security Verification
 Credentials/secrets check and transport (HTTPS) check, where applicable.

@@ -1,6 +1,6 @@
 ---
 name: code-review
-description: "Perform a structured peer code review of the implementation against artifacts/requirements.md before a PR is created. Used by the Review Agent (Step 6) to evaluate correctness, security, error handling, test coverage, clarity, DRY, and dependency safety. Gates the PR on Blocker/Major findings."
+description: "Perform a structured peer code review of the implementation against every artifacts/requirements*.md file before a PR is created. Used by the Review Agent (Step 6) to evaluate correctness, security, error handling, test coverage, clarity, DRY, and dependency safety. Gates the PR on Blocker/Major findings."
 ---
 
 # Skill: Code Review
@@ -8,7 +8,7 @@ This skill is loaded by the **Review Agent** (Step 6 of the Agentic SDLC Pipelin
 Follow these steps exactly.
 
 ## Step 1 — Establish review context
-1. Read `artifacts/requirements.md` to identify every functional and non-functional requirement (`FR-###`, `NFR-###`) and their acceptance criteria.
+1. Read every `artifacts/requirements*.md` file to identify every functional and non-functional requirement (`FR-###`, `NFR-###`) and their acceptance criteria, across all sources.
 2. Identify the components, files, and tests that make up the current implementation. Use `git diff main...HEAD` to determine the change set.
 3. Load the [[sdlc-traceability]] skill to link every finding to a file location and the requirement it affects.
 4. Do not review assumptions — review only code that exists in the diff.

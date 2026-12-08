@@ -13,7 +13,7 @@ even picked.
 ## 1. Upstream gate
 - [ ] `artifacts/impl-plan.md` exists.
 - [ ] Step 4 (Planner Agent) has been **explicitly approved** by the human reviewer for this run — do not proceed on a draft or unreviewed plan.
-- [ ] `artifacts/requirements.md`, `artifacts/architecture.md`, and `artifacts/design-review.md` exist and are not contradicted by `impl-plan.md`.
+- [ ] At least one `artifacts/requirements*.md` file, plus `artifacts/architecture.md` and `artifacts/design-review.md`, exist and are not contradicted by `impl-plan.md`.
 
 ## 2. Workspace safety
 - [ ] `git status` is checked before any change. Uncommitted work that isn't yours (from a prior session) is stashed or flagged to the user — never discarded.
