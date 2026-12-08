@@ -402,7 +402,7 @@ the system under test is an externally operated site.
 | `NFR-002` is cited by convention (`.claude/CLAUDE.md`, implemented in `ConfigReader`) but not defined in any approved requirement | Confirmed | Medium — a requirement implied by code/config exists with no measurable acceptance criterion, so Step 7 cannot verify it against an approved artifact | Carried forward unresolved from the prior pipeline run's `design-review.md` (`DR-001`) and from the fresh `requirements.md`'s own § Open Questions (commit `172ef30`). Accepted as an inherited convention for this rerun; final choice of amending `requirements.md` remains escalated to the user — see [Open Questions](#open-questions). |
 | Browser auto-update outpaces the cached driver binary | Low | Medium | WebDriverManager resolves matching binaries per run; `DriverManager` logs the browser and quits a half-initialized session. |
 | Parallelism is designed for (`ThreadLocal`) but not enabled by the chosen runner | Medium | Low-Medium — misleading capacity expectations if assumed active | Documented explicitly in Scalability: the JUnit 4 runner and default Surefire config do not execute scenarios in parallel. |
-| `artifacts/impl-plan.md`'s `TASK-013`–`TASK-015` status fields still read "Not started" even though `artifacts/ORCHESTRATION_LOG.md` already records Steps 6/7/8 `✅ Approved` and PR #2 is already open on GitHub | Confirmed | Low-Medium — a downstream agent trusting `impl-plan.md` in isolation could re-run completed work or open a duplicate PR | Flagged by Step 3 (`artifacts/design-review.md` `DR-010`); the Planner Agent (or orchestrator) must correct the status fields before Step 4 proceeds on them. |
+| `artifacts/impl-plan.md`'s `TASK-013`–`TASK-015` status fields previously read "Not started" even though `artifacts/ORCHESTRATION_LOG.md` already recorded Steps 6/7/8 `✅ Approved` and PR #2 was already open on GitHub | Resolved | Low-Medium (materialized as a fix, not left outstanding) | Flagged by Step 3 (`artifacts/design-review.md` `DR-010`); corrected by the Planner Agent's Step 4 run (commit `bc3e8b7`) to `Status: Done` with commit/evidence citations, independently re-confirmed by Step 3's second pass (2026-12-08). No further action needed. |
 
 ## Open Questions
 
@@ -444,3 +444,9 @@ the system under test is an externally operated site.
   fields still read "Not started" despite `ORCHESTRATION_LOG.md` recording those
   steps `✅ Approved` and PR #2 already open on GitHub (`DR-010`) — flagged for the
   Planner Agent/orchestrator to correct before Step 4 proceeds on those statuses.
+  **Both now resolved, independently re-confirmed by Step 3's second pass
+  (2026-12-08):** the Planner Agent's Step 4 run (commit `bc3e8b7`) corrected
+  `impl-plan.md`'s `TASK-013`–`TASK-015` statuses to `Done` (`DR-010` resolved),
+  and the PR Agent's Step 8 run (commit `a5af5b0`) reused PR #2 rather than
+  opening a duplicate (`DR-012` resolved). Neither required any further
+  architecture change; both are confirmed closed in `artifacts/design-review.md`.
