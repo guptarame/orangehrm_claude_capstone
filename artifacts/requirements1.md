@@ -100,3 +100,12 @@ copyright and social links) are all visible on the page
   requirement under the "one behavior only" rule; AC2–AC4 and the
   TS_LOG_### scenarios in the PRD are explicitly deferred to future FRs
   rather than bundled into FR-001.
+- **Convention migration note:** this content was previously published as
+  the single-file `artifacts/requirements.md` (commit `172ef30` and
+  earlier). On 2026-12-09, following the multi-file requirements convention
+  adopted in commit `7d51e5f`, the PRD (Confluence page 13271042, version 2,
+  last edited 2026-09-26 — unchanged since the prior run) was re-fetched
+  live via the Confluence REST API and independently re-derived. The result
+  was identical to the superseded `artifacts/requirements.md`, so FR-001 and
+  AC-001 were relocated verbatim into this file (`artifacts/requirements1.md`)
+  without renumbering, and the old single-file artifact was removed.
