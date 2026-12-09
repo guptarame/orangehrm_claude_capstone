@@ -70,29 +70,91 @@ language that still read as an open decision even though the prior Step 8
 run (`a5af5b0`) had already resolved it. Both are corrected in place below;
 no `TASK-###` ID was added, removed, or renumbered.
 
+**Third independent re-verification pass (2026-12-09, full pipeline restart
+run):** this is a fresh `/orchestrator.prompt` restart from Step 1, not a
+continuation of the prior rerun. The only substantive change feeding this
+step is a **citation/reference correction**, not a scope change: Step 1 of
+this restart migrated requirements from the single-file
+`artifacts/requirements.md` (commit `172ef30`, now deleted) to the multi-file
+`artifacts/requirements1.md` (commit `877552a`), relocating `FR-001`/`AC-001`
+verbatim and **unrenumbered**. Step 2 re-pointed `architecture.md`'s
+citations to the new path with no `AD-###` content change (commit `15a6c6c`,
+human-approved). Step 3 independently re-verified all twelve prior findings,
+found the citation migration introduced no drift, opened and resolved one new
+finding (`DR-013`, the citation-migration check itself), and reconfirmed
+`DR-010`/`DR-012` as **Resolved** (`artifacts/design-review.md` commit
+`7418640`).
+
+This pass did **not** trust any of that at face value. It independently
+re-ran ground truth itself:
+
+- `git cat-file -t` on all fifteen commits cited by `TASK-001`–`TASK-015`
+  (`63ff6ea`, `f5ad120`, `332e782`, `0d8cb1c`, `36d8122`, `8b1522a`,
+  `f5329e8`, `943ca1b`, `56e5010`, `ef76554`, `295f28b`, `75079fc`, `f836a69`,
+  `83fbab3`, `040ae48`) and the Step-8 reuse commit `a5af5b0` — every one
+  resolves to an existing commit object.
+- `find src -type f` — all nine production/test files `TASK-001`–`TASK-012`
+  claim to have produced are present on disk, at the same paths.
+- `mvn -o test`, re-run live this step (2026-12-09) — `BUILD SUCCESS`,
+  `Tests run: 8, Failures: 0, Errors: 0, Skipped: 0` (7 `ConfigReaderTest` + 1
+  `@TS_LOG_001` scenario, 4 steps, all passed). Identical result to every
+  prior pass — `FR-001`/`AC-001` is still green today, with zero code change.
+- `gh pr list --json number,headRefName,title,state,mergeable,baseRefName` —
+  three pull requests are currently open, all targeting `main` and all
+  `MERGEABLE`: #1 `feature/FR-001-login-page-controls`, #2
+  `test/pipeline-rerun`, #3 `feature/fr-001-login-controls-v2`. This is new
+  since the 2026-12-08 pass (which saw only PR #2) and is noted below for
+  **Step 8's** reconciliation — it does not change any `TASK-###` here, since
+  `TASK-015`'s scope (open a PR, write the changelog) was already satisfied by
+  PR #2, and `design-review.md`'s `DR-012` finding already rules that the
+  reuse-vs-duplicate decision for PR #2 specifically is resolved, separate
+  from the newer multi-PR reconciliation question.
+- `git status` — clean working tree; `git log -1` on each of
+  `artifacts/architecture.md`, `artifacts/design-review.md`,
+  `artifacts/requirements1.md` — confirms the commits cited above (`15a6c6c`,
+  `7418640`, `877552a`) are in fact the latest touching those files.
+
+**Conclusion of this pass: no task status required correction, and no new
+engineering work exists for `FR-001`.** All fifteen `TASK-###` were already
+accurate `Done`. The only staleness found was in this document's own **Source
+References** and a handful of **Assumptions and Constraints** / **Risks and
+Open Questions** bullets, which still cited the now-superseded
+`artifacts/requirements.md` (commit `172ef30`) and the now-superseded
+`architecture.md`/`design-review.md` commit `c1905c3` instead of the current
+`15a6c6c`/`7418640`/`877552a`. Those citations are corrected in place below.
+No `TASK-###` ID was added, removed, or renumbered.
+
 ## Source References
 
-- Architecture: `artifacts/architecture.md` (commit `c1905c3`, human-approved
-  as of this rerun's Step 2/Step 3; `AD-001`–`AD-007`, as-built, unchanged in
-  substance since `3749dea` — re-confirmed via `git diff bac294f c1905c3 --
-  artifacts/architecture.md`, which shows only a Risks-table row and an Open
-  Questions clarification for `DR-010`/`DR-012`, no `AD-###` content change)
-- Requirements: `artifacts/requirements.md` (commit `172ef30`, human-approved;
-  `FR-001`, `AC-001`; re-confirmed unchanged by this rerun's Step 1)
-- Design review: `artifacts/design-review.md` (commit `c1905c3`,
-  human-approved; `DR-001`–`DR-012`, 0 Critical, 0 unresolved High; `DR-010`
-  and `DR-012` both re-confirmed **Resolved** by this rerun's Step 3 second
-  pass — see Assumptions below)
+- Architecture: `artifacts/architecture.md` (commit `15a6c6c`, human-approved
+  as of this restart run's Step 2; `AD-001`–`AD-007` unchanged in substance
+  since `3749dea`/`c1905c3` — this restart's Step 2 re-verified directly
+  against the as-built code with zero drift, the only change being
+  requirements-path citations)
+- Requirements: `artifacts/requirements1.md` (commit `877552a`,
+  human-approved; `FR-001`, `AC-001` relocated verbatim and unrenumbered from
+  the now-deleted single-file `artifacts/requirements.md`, commit `172ef30`;
+  re-confirmed unchanged in substance by this restart's Step 1/Step 2/Step 3)
+- Design review: `artifacts/design-review.md` (commit `7418640`,
+  human-approved; `DR-001`–`DR-013`, 0 Critical, 0 unresolved High; `DR-010`
+  and `DR-012` both re-confirmed **Resolved** again by this restart's Step 3;
+  `DR-013` — the requirements-citation-migration check — opened and resolved
+  within that same Step 3 pass)
 - Orchestration record: `artifacts/ORCHESTRATION_LOG.md` (Steps 1–3 of this
-  second full Steps 1–8 rerun, plus the complete Steps 1–8 of the prior
-  rerun, including the Step 4 run, commit `bc3e8b7`, that originally
-  corrected `TASK-013`–`TASK-015`)
+  full pipeline restart run, plus the complete Steps 1–8 of the two prior
+  reruns, including the two earlier Step 4 runs, commits `bc3e8b7` and
+  `8f76e14`, that corrected and then re-confirmed `TASK-013`–`TASK-015`)
 - Prior verification: `artifacts/verification-report.md` (commit `333189d`,
   **Pass**, 8/8 tests — independently re-run live again this step, same
   result)
 - Prior changelog: `artifacts/CHANGELOG.md` (commit `a5af5b0`)
-- Open pull request: GitHub PR #2, `test/pipeline-rerun` → `main`, confirmed
-  `OPEN`/`MERGEABLE` via `gh pr view 2` re-run live this step (2026-12-08)
+- Open pull requests: GitHub PR #2, `test/pipeline-rerun` → `main`, confirmed
+  `OPEN`/`MERGEABLE` via `gh pr list` re-run live this step (2026-12-09);
+  PR #1 (`feature/FR-001-login-page-controls`) and PR #3
+  (`feature/fr-001-login-controls-v2`) are also open/`MERGEABLE` against
+  `main` as of this step — noted for **Step 8** to reconcile, not acted on
+  here (no `TASK-###` in this plan is affected, since `TASK-015`'s scope was
+  already satisfied by PR #2)
 
 ## Assumptions and Constraints
 
@@ -103,57 +165,57 @@ no `TASK-###` ID was added, removed, or renumbered.
   `f836a69`, `83fbab3`); `TASK-015` (PR + changelog) already produced PR #2
   and `CHANGELOG.md` (commit `040ae48`). None of these three is re-planned or
   re-run by this step.
-- **Confirmed (`DR-012` now Resolved, re-verified this step):** PR #2 is
-  still open and `MERGEABLE` (re-checked live via `gh pr view 2` on
-  2026-12-08). The reuse-vs-duplicate decision `DR-012` originally flagged
-  was already made and recorded by the prior Step 8 run (commit `a5af5b0`,
-  which reused PR #2 rather than opening a second one); `design-review.md`
-  (commit `c1905c3`, this rerun's Step 3 second pass) independently
-  re-confirms `DR-012` as **Resolved**, not merely carried forward as open.
-  This plan still does **not** schedule a second PR-creation task. When
-  this rerun's own Step 8 is next reached, it should re-verify PR #2's live
-  state itself (standard practice, not because the decision is still open)
-  before treating this rerun's documentation-only commits as already
-  included — PR #2's head commit `0dedce9` remains an ancestor of current
-  `HEAD`, confirmed via `git log`.
-- **Confirmed:** `mvn -o test`, re-run live during this step, reproduces the
-  verification report's result exactly (8/8 passing, zero failures) — the
-  passing state is not stale, it is current.
+- **Confirmed (`DR-012` — the PR #2 reuse-vs-duplicate decision — remains
+  Resolved, re-verified this step):** PR #2 is still open and `MERGEABLE`
+  (re-checked live via `gh pr list` on 2026-12-09). The reuse-vs-duplicate
+  decision `DR-012` originally flagged was already made and recorded by the
+  prior Step 8 run (commit `a5af5b0`, which reused PR #2 rather than opening
+  a second one); `design-review.md` (commit `7418640`, this restart's Step 3)
+  independently re-confirms `DR-012` as **Resolved**, not merely carried
+  forward as open. This plan still does **not** schedule a second
+  PR-creation task. Separately — and new as of this step, not a reopening of
+  `DR-012` — `gh pr list` now shows two *additional* open PRs (#1, #3) from
+  other branches/runs targeting `main`. That is a reconciliation question for
+  this restart's own Step 8 (which PR, if any, to merge/close), not a planning
+  gap: no `TASK-###` here needs to change, since `FR-001`'s PR-creation scope
+  (`TASK-015`) was already satisfied.
+- **Confirmed:** `mvn -o test`, re-run live during this step (2026-12-09),
+  reproduces the verification report's result exactly (8/8 passing, zero
+  failures) — the passing state is not stale, it is current.
 - **Confirmed:** no `pom.xml` or `src/` change is staged or pending; `git
-  status` shows only `.claude/` prompt and pipeline-tooling changes untouched
-  by this plan.
+  status` shows a clean working tree.
 - **Confirmed:** `AD-001`–`AD-007` are unchanged in substance between the
   version the original `impl-plan.md` (commit `2fa2b02`) was written against
-  and the current `architecture.md` (`c1905c3`) — re-confirmed via `git diff
-  3749dea c1905c3 -- artifacts/architecture.md` showing only "to be built" →
-  "as-built" rephrasing, the removal of two placeholder components that were
-  never built (`DR-006`), and (new since the `bac294f` comparison) a
-  Risks-table row plus an Open Questions clarification recording `DR-010`/
-  `DR-012` as resolved. No task's architecture citation needed to change as
-  a result.
-- **Independently re-verified this step (second pass, 2026-12-08):** this
-  Planner run re-checked ground truth rather than trusting the prior
-  `impl-plan.md` text or any single upstream artifact: `git log` confirms
-  all fifteen cited commits (`63ff6ea`..`a5af5b0`) still exist on
-  `test/pipeline-rerun`; all nine production/test files `TASK-001`–`TASK-012`
-  claim to have produced are present on disk; `mvn -o test` re-run live
-  reproduces `BUILD SUCCESS`, `Tests run: 8, Failures: 0, Errors: 0, Skipped:
-  0`; `gh pr view 2` reproduces `state: OPEN`, `mergeable: MERGEABLE`. No
-  task status required correction — all fifteen were already accurate. The
-  only staleness found was in this document's own prose: stale commit
-  citations for `architecture.md`/`design-review.md` (pointing at `bac294f`/
-  `1806c5d` instead of the now-current `c1905c3`) and `DR-012` language that
-  still read as an open decision after the prior Step 8 run (`a5af5b0`) had
-  already resolved it. Both corrected in place this step; no `TASK-###` ID
-  was renumbered, added, or removed.
+  and the current `architecture.md` (`15a6c6c`) — this restart's Step 2
+  independently re-derived the architecture directly against the as-built
+  `src/`/`pom.xml` tree and found zero drift, the only change versus the
+  immediately prior version (`c1905c3`) being the requirements-path citation
+  rewrite from `requirements.md` to `requirements1.md`. No task's
+  architecture citation needed to change as a result.
+- **Independently re-verified this step (third pass, 2026-12-09, full
+  pipeline restart):** this Planner run re-checked ground truth rather than
+  trusting the prior `impl-plan.md` text or any single upstream artifact:
+  `git cat-file -t` confirms all fifteen cited `TASK-###` commits
+  (`63ff6ea`..`040ae48`) plus the Step-8 reuse commit `a5af5b0` still exist;
+  all nine production/test files `TASK-001`–`TASK-012` claim to have produced
+  are present on disk; `mvn -o test` re-run live reproduces `BUILD SUCCESS`,
+  `Tests run: 8, Failures: 0, Errors: 0, Skipped: 0`; `gh pr list` shows PR #2
+  still `OPEN`/`MERGEABLE` (plus the two newer PRs #1/#3, noted above for
+  Step 8). No task status required correction — all fifteen were already
+  accurate. The only staleness found was in this document's own prose: stale
+  commit citations for `architecture.md`/`design-review.md`/
+  `requirements.md` (pointing at `c1905c3`/`172ef30` instead of the
+  now-current `15a6c6c`/`7418640`/`877552a`). Corrected in place this step;
+  no `TASK-###` ID was renumbered, added, or removed.
 - **Assumption carried forward, unchanged:** the external demo site remains
   reachable over HTTPS with no stub/mocked fallback; this is why `TASK-002`
   and `TASK-014` were originally scoped as live-dependent, and why this step's
   own `mvn -o test` re-run is itself evidence the assumption still holds.
-- **No new `FR-###`/`NFR-###` exists to plan against.** `requirements.md`
-  (`172ef30`) still defines only `FR-001`/`AC-001`; `NFR-002` remains undefined
-  (`DR-001`, escalated to the user, unchanged, outside this step's authority
-  to resolve).
+- **No new `FR-###`/`NFR-###` exists to plan against.** `requirements1.md`
+  (`877552a`) still defines only `FR-001`/`AC-001`, relocated verbatim and
+  unrenumbered from the superseded `requirements.md` (`172ef30`); `NFR-002`
+  remains undefined (`DR-001`, escalated to the user, unchanged, outside this
+  step's authority to resolve).
 
 ## Task List
 
@@ -412,7 +474,7 @@ no `TASK-###` ID was added, removed, or renumbered.
   `83fbab3`. Verdict: **Pass**, 8/8 tests (7 `ConfigReaderTest` + 1
   `@TS_LOG_001`, 4 steps). `artifacts/verification-report.md` exists on disk
   with the full evidence trail. **Independently re-verified by this step**:
-  `mvn -o test`, executed live during this planning step (2026-12-02),
+  `mvn -o test`, executed live during this planning step (2026-12-09),
   reproduces the identical result — `BUILD SUCCESS`, 8/8 passing, zero
   failures/errors/skips. The verification is not stale; `FR-001`/`AC-001` is
   demonstrably still satisfied by the current code on this branch.
@@ -440,12 +502,15 @@ no `TASK-###` ID was added, removed, or renumbered.
   than opening a duplicate — updating its description with Step 6/7's
   re-confirmation evidence and marking `DR-005` Resolved in
   `CHANGELOG.md` — resolving `DR-012` exactly as this document recommends
-  below. **Independently re-verified again by this step**: `gh pr view 2`
-  (2026-12-08) confirms `state: OPEN`, `mergeable: MERGEABLE`, still the
-  same PR; `design-review.md` (commit `c1905c3`) independently re-confirms
-  `DR-012` Resolved. This step corrects no status here — `TASK-015` was
-  already correctly `Done` — but updates the stale `DR-010`/`DR-012`
-  framing below to match.
+  below. **Independently re-verified again by this step**: `gh pr list`
+  (2026-12-09) confirms PR #2 is still `OPEN`/`MERGEABLE`, the same PR;
+  `design-review.md` (commit `7418640`) independently re-confirms `DR-012`
+  Resolved. This step corrects no status here — `TASK-015` was already
+  correctly `Done` — but notes a **new, separate** observation: two
+  additional PRs (#1, #3) are now also open against `main` from other
+  branches/runs. That is flagged below for Step 8 to reconcile; it does not
+  change `TASK-015`'s own status, since this task's scope (open *a* PR,
+  write the changelog) was already satisfied by PR #2.
 - **Priority:** Medium
 - **FR/NFR:** FR-001
 - **Architecture section:** § SDLC Pipeline Components (Step 8, `create-pr`)
@@ -457,14 +522,13 @@ no `TASK-###` ID was added, removed, or renumbered.
   Checklist; wrote `artifacts/CHANGELOG.md`.
 - **Expected output:** Pull request #2 (open); `artifacts/CHANGELOG.md`
   (commit `a5af5b0`, most recently updated).
-- **Validation:** `gh pr view 2` shows `OPEN`/`MERGEABLE`, re-confirmed by
+- **Validation:** `gh pr list` shows PR #2 `OPEN`/`MERGEABLE`, re-confirmed by
   this step. `DR-012`'s reuse-vs-duplicate decision is already made and
   recorded (commit `a5af5b0`) — **Resolved**, not an open question. When
-  this rerun's own Step 8 is next reached, it should still independently
-  check `gh pr view 2`/`gh pr list` live before deciding what to do with
-  this rerun's new documentation commits (standard verification practice),
-  but it is not choosing between "reuse vs. duplicate" from scratch — that
-  precedent is already set.
+  this restart's own Step 8 is next reached, it should independently check
+  `gh pr list`/`gh pr view` live and reconcile the three currently-open PRs
+  (#1, #2, #3) — a new observation this step, not a reopening of `DR-012`'s
+  original reuse-vs-duplicate decision for PR #2.
 
 ## Parallelization Opportunities
 
@@ -487,12 +551,10 @@ the prior Step 4 run's status correction (commit `bc3e8b7`), not merely
 accepted, and independently re-confirmed still accurate by this step.
 `DR-012`'s original informational note (check PR #2 before acting) led to
 the prior Step 8 run (commit `a5af5b0`) actually reusing PR #2 rather than
-opening a duplicate — `design-review.md` (`c1905c3`) now records `DR-012`
-as **Resolved**, not merely carried forward as an open flag. This rerun's
-own Step 8, when it is reached in sequence, should still independently
-re-verify PR #2's live state before acting (standard practice), but is not
-making the reuse-vs-duplicate decision itself — that precedent is already
-set.
+opening a duplicate — `design-review.md` (`7418640`) now records `DR-012`
+as **Resolved**, not merely carried forward as an open flag. The separate,
+newer observation that PRs #1 and #3 are also now open against `main` is a
+Step 8 reconciliation matter, not a blocker on any task in this plan.
 
 ## Risks and Open Questions
 
@@ -501,23 +563,31 @@ set.
 - **`DR-001` — `NFR-002` (HTTPS transport) has no definition in any approved
   artifact.** Unchanged. The HTTPS fail-closed guard remains an `AD-004`
   project convention only (`TASK-004`, `TASK-012`); no `NFR-002` task is
-  planned. **Open for the user:** amend `requirements.md` in a future Step 1
+  planned. **Open for the user:** amend `requirements1.md` in a future Step 1
   revision, or formally record the guard as an inherited convention. The
   Planner Agent cannot decide this.
-- **`DR-010` — resolved by the prior Step 4 run, re-confirmed Resolved
-  again this step.** `impl-plan.md`'s `TASK-013`–`TASK-015` status fields
-  read `Done`, citing `f836a69` (review), `83fbab3` (verification, Pass),
-  and PR #2 + `040ae48` (PR/changelog) — plus the later re-confirmation
-  commits `fb5797a`/`333189d`/`a5af5b0` — matching `ORCHESTRATION_LOG.md`'s
-  record and `design-review.md` (`c1905c3`). No completed work was re-run
-  to produce or re-confirm this.
+- **`DR-010` — resolved by the prior Step 4 run, re-confirmed Resolved again
+  this step.** `impl-plan.md`'s `TASK-013`–`TASK-015` status fields read
+  `Done`, citing `f836a69` (review), `83fbab3` (verification, Pass), and
+  PR #2 + `040ae48` (PR/changelog) — plus the later re-confirmation commits
+  `fb5797a`/`333189d`/`a5af5b0` — matching `ORCHESTRATION_LOG.md`'s record
+  and `design-review.md` (`7418640`). No completed work was re-run to
+  produce or re-confirm this.
 - **`DR-012` — Resolved**, re-confirmed independently this step. PR #2 is
-  still open/`MERGEABLE` (`gh pr view 2`, 2026-12-08), and the
+  still open/`MERGEABLE` (`gh pr list`, 2026-12-09), and the
   reuse-vs-duplicate decision it flagged was already made by the prior
   Step 8 run (`a5af5b0`, reused PR #2). This plan does not schedule a
-  second pull request. This rerun's own Step 8, when next reached, should
-  still check live PR state itself as standard practice — not because
-  `DR-012` remains an open decision.
+  second pull request for that decision. Separately, PRs #1 and #3 are now
+  also open against `main` — a new, distinct reconciliation question flagged
+  for this restart's own Step 8 (see `DR-013` below and `design-review.md`'s
+  Review Summary), not a reopening of `DR-012`.
+- **`DR-013` — new design-review finding this restart, already resolved
+  within Step 3.** The Step 1→Step 2 requirements-file migration
+  (`artifacts/requirements.md` → `artifacts/requirements1.md`) was checked
+  for stale/broken citations in `architecture.md`; none were found. This
+  plan's own equivalent staleness — stale `impl-plan.md` citations of the
+  superseded `requirements.md`/`c1905c3` commits — is what this Step 4 pass
+  corrects (see Source References and Assumptions above).
 - **`DR-004` — no CI workflow.** Unchanged; local, on-demand verification
   remains the accepted operating model. No CI task is planned.
 - **`DR-006` — `DashboardPage`/`ResetPasswordPage`** remain correctly absent
@@ -525,23 +595,34 @@ set.
 - **`DR-009` — parallel execution** is designed for (`ThreadLocal`) but not
   delivered by the JUnit 4 runner; no task enables it.
 
+**New, Step-8-scoped observation (not a planning gap for this step):**
+
+- **Three pull requests are currently open against `main`**: #1
+  (`feature/FR-001-login-page-controls`), #2 (`test/pipeline-rerun`), #3
+  (`feature/fr-001-login-controls-v2`), all `MERGEABLE` per `gh pr list`
+  re-run live this step (2026-12-09). `TASK-015`'s scope (open a PR, write
+  the changelog) is already fully satisfied by PR #2, so this plan schedules
+  no new task; reconciling which PR(s) should actually be merged/closed is
+  explicitly out of the Planner Agent's authority and is handed to Step 8,
+  consistent with `design-review.md`'s Review Summary and Open Questions.
+
 **This step's own finding — stated explicitly, not glossed over:**
 
 - **No new or genuinely outstanding engineering work exists for `FR-001`.**
   Architecture (`AD-001`–`AD-007`) is unchanged; requirements (`FR-001`/
-  `AC-001`) are unchanged; the implementation is complete, reviewed, and
-  passing (re-verified live by this step: `mvn -o test` → 8/8 passing); the
-  pull request is open and mergeable. There is nothing left on `FR-001`'s
-  critical path for the Implementation Agent to do. **Re-confirmed
-  independently by this second pass (2026-12-08)**, not inherited from the
-  prior pass's conclusion: `requirements.md` (`172ef30`) and
-  `architecture.md` (`c1905c3`) are both still unchanged in substance per
-  this rerun's Step 1/2/3, so no new scope exists for Step 4 to schedule.
-  If the user wants additional scope (e.g., a new `FR-###` for login
-  outcomes, password masking, or a reference-implementation fix for the
-  historical `DR-005` citation note), that must originate in a Step 1
-  (Requirements) revision — the Planner Agent has no authority to invent
-  requirement-less tasks to fill this document.
+  `AC-001`) are unchanged in substance (only relocated to
+  `requirements1.md`, commit `877552a`); the implementation is complete,
+  reviewed, and passing (re-verified live by this step: `mvn -o test` → 8/8
+  passing); a pull request realizing it is open and mergeable. There is
+  nothing left on `FR-001`'s critical path for the Implementation Agent to
+  do. **Re-confirmed independently by this third pass (2026-12-09)**, not
+  inherited from any prior pass's conclusion: `requirements1.md` (`877552a`)
+  and `architecture.md` (`15a6c6c`) are both unchanged in substance per this
+  restart's Step 1/2/3, so no new scope exists for Step 4 to schedule. If the
+  user wants additional scope (e.g., a new `FR-###` for login outcomes,
+  password masking, or a formal `NFR-002` definition), that must originate in
+  a Step 1 (Requirements) revision — the Planner Agent has no authority to
+  invent requirement-less tasks to fill this document.
 
 **Delivery risks (historical, unchanged from the original plan, retained for
 continuity since the tasks they describe are now `Done` but the risk class
@@ -558,21 +639,19 @@ itself is still real for any future change to this code):**
 **None.** Every task in this plan (`TASK-001`–`TASK-015`) is `Done`. There is
 no first task to hand to the Implementation Agent for `FR-001` under the
 current, unchanged architecture and requirements — independently
-re-confirmed again this step (file existence, `git log`, live `mvn -o test`,
-live `gh pr view 2`), not merely restated from the prior pass.
+re-confirmed again this step (file existence, `git cat-file -t` on every
+cited commit, live `mvn -o test`, live `gh pr list`), not merely restated
+from a prior pass.
 
-**Recommended next action for the pipeline:** per the user's explicit choice
-of a full Steps 1–8 sequential re-confirmation run (each step independently
-re-verifying rather than being skipped), this plan does **not** recommend
-short-circuiting to Step 8. When Step 5 (Implementation Agent) is next
-reached, it should independently confirm the same conclusion reached here —
-that `TASK-001`–`TASK-015` are all already `Done` and there is no
-unimplemented `FR-001` work to pick up — rather than assume it from this
-document alone, and then proceed through Steps 6/7/8 in sequence as the user
-directed. Separately, and no longer an open question by this point:
-`DR-012`'s reuse-vs-duplicate decision for PR #2 was already made (prior
-Step 8, commit `a5af5b0`) and independently re-confirmed `Resolved` by
-`design-review.md` (`c1905c3`) and by this step's own live `gh pr view 2` —
-this rerun's Step 8, when it is reached in sequence, should re-verify PR #2's
-live state itself before acting, but is not deciding reuse-vs-duplicate from
-scratch.
+**Recommended next action for the pipeline:** this is the third time Step 4
+has reached this same conclusion (2026-12-02, 2026-12-08, and now
+2026-12-09), each time by independently re-checking ground truth rather than
+trusting the prior pass's text. When Step 5 (Implementation Agent) is next
+reached in this restart run, it should likewise independently confirm —
+not assume from this document alone — that `TASK-001`–`TASK-015` are all
+already `Done` and there is no unimplemented `FR-001` work to pick up, and
+report that explicitly rather than inventing a task. `DR-012`'s original
+reuse-vs-duplicate decision for PR #2 is not reopened by this step; the
+newer observation that PRs #1 and #3 are also open against `main` is a
+reconciliation question for this restart's own Step 8, flagged above and in
+`design-review.md`, not a Step 4/5 concern.
