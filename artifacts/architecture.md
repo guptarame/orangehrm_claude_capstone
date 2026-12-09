@@ -13,20 +13,27 @@ describes an as-built architecture**: `pom.xml` and the full `src/test/java` /
 `src/test/resources` tree already exist, were implemented in a prior completed
 pipeline run (`TASK-001`–`TASK-012`), and were verified passing end-to-end
 (`artifacts/verification-report.md`, commit `83fbab3`, verdict **Pass**). This
-re-derivation confirms, against the freshly re-derived `artifacts/requirements.md`
-(commit `172ef30`), that the existing implementation already satisfies `FR-001`
-(`AC-001`) with no code change required, and records why.
+re-derivation confirms, against the current `artifacts/requirements1.md`
+(commit `877552a`, which relocated `FR-001`/`AC-001` verbatim and unrenumbered
+from the now-superseded single-file `artifacts/requirements.md`), that the
+existing implementation already satisfies `FR-001` (`AC-001`) with no code
+change required, and records why. This Step 2 run (2026-12-09 full pipeline
+restart) independently re-verified that conclusion directly against the
+current source tree (`src/`, `pom.xml`) rather than assuming the prior
+assessment still held: no drift was found — the only correction needed is
+updating citations from the superseded `artifacts/requirements.md` path to
+`artifacts/requirements1.md` throughout this document.
 
 ## Architectural Goals and Drivers
 
 | Driver | Source | Architectural consequence |
 | --- | --- | --- |
-| `FR-001` — login page displays all required controls (logo/branding, Username field, Password field, Login button, "Forgot your password?" link, footer with copyright + social links) | `artifacts/requirements.md` § FR-001 | A single Page Object (`LoginPage`) owns all six control locators; the step layer (`LoginSteps`) owns only assertions (`AD-002`). Already implemented and realized by scenario `@TS_LOG_001`. |
-| `AC-001` — all controls **visible** after the page finishes loading | `artifacts/requirements.md` § AC-001 | Presence is insufficient: every check uses Selenium `visibilityOfElementLocated`, not `presenceOfElementLocated`. Page-load completion is established by `LoginPage.open()` waiting for the Username field before any control check runs (`AD-003`). |
+| `FR-001` — login page displays all required controls (logo/branding, Username field, Password field, Login button, "Forgot your password?" link, footer with copyright + social links) | `artifacts/requirements1.md` § FR-001 | A single Page Object (`LoginPage`) owns all six control locators; the step layer (`LoginSteps`) owns only assertions (`AD-002`). Already implemented and realized by scenario `@TS_LOG_001`. |
+| `AC-001` — all controls **visible** after the page finishes loading | `artifacts/requirements1.md` § AC-001 | Presence is insufficient: every check uses Selenium `visibilityOfElementLocated`, not `presenceOfElementLocated`. Page-load completion is established by `LoginPage.open()` waiting for the Username field before any control check runs (`AD-003`). |
 | Diagnosability of an `FR-001` failure (six named controls in one criterion) | Derived from `AC-001` | `LoginPage.findMissingLoginControls()` evaluates all six controls **independently** and collects missing ones into a list rather than short-circuiting, so a failure message names every missing control (`AD-006`). |
 | Deterministic synchronization | `.claude/rules/tests.md` (determinism) | Explicit waits only; **no implicit wait** anywhere in the codebase (confirmed: no `implicitlyWait` call exists), so a legitimate "not displayed" outcome costs exactly its own timeout, not a hidden global one (`AD-003`). |
 | Mandated project structure and conventions (Page Object Model, no Selenium calls in step defs, `ConfigReader`/`DriverManager`/`Hooks` names and responsibilities) | `.claude/CLAUDE.md` § Application architecture / Key conventions | Already followed by the existing code (`AD-001`, `AD-002`, `AD-004`, `AD-005`), confirmed by direct inspection rather than re-derived. |
-| HTTPS transport guard referenced as `NFR-002` | `.claude/CLAUDE.md` § Configuration (`getBaseUrl()` fails closed unless scheme is `https`) | Already implemented in `ConfigReader` (`AD-004`) as a project convention. **Not** claimed as satisfying an approved non-functional requirement: `artifacts/requirements.md` (commit `172ef30`) names `NFR-002` only in § Out of Scope and § Open Questions, as an unresolved, non-blocking escalation carried forward from the prior pipeline run — no `NFR-001`/`NFR-002` statement, measurable target, or acceptance criterion exists in any approved artifact. See [Open Questions](#open-questions). |
+| HTTPS transport guard referenced as `NFR-002` | `.claude/CLAUDE.md` § Configuration (`getBaseUrl()` fails closed unless scheme is `https`) | Already implemented in `ConfigReader` (`AD-004`) as a project convention. **Not** claimed as satisfying an approved non-functional requirement: `artifacts/requirements1.md` (commit `877552a`) names `NFR-002` only in § Out of Scope and § Open Questions, as an unresolved, non-blocking escalation carried forward from the prior pipeline run — no `NFR-001`/`NFR-002` statement, measurable target, or acceptance criterion exists in any approved artifact. See [Open Questions](#open-questions). |
 | Reporting that lets Step 7 (Verify) and a human triage an `FR-001` failure without re-running | Derived from the pipeline's gated, artifact-driven workflow (`.claude/CLAUDE.md` § Agentic SDLC pipeline) | Already implemented: multi-format Cucumber reports (`target/cucumber-reports/{cucumber.html,cucumber.json,cucumber.xml}`) plus failure screenshots via `Hooks` (`AD-007`). |
 
 ## Recommended Architecture
@@ -220,7 +227,7 @@ stack, not a Step 5 recommendation.
 
 | Type | Name | Purpose |
 | --- | --- | --- |
-| Agent | `.claude/agents/requirements.agent.md` (Step 1) | Produced the approved `artifacts/requirements.md` (commit `172ef30`) that drives this document. |
+| Agent | `.claude/agents/requirements.agent.md` (Step 1) | Produced the approved `artifacts/requirements1.md` (commit `877552a`; relocated FR-001/AC-001 verbatim from the superseded single-file `artifacts/requirements.md`, commit `172ef30`) that drives this document. |
 | Agent | `.claude/agents/architect.agent.md` (Step 2) | Owns this document; thin invoker that delegates to `design-architecture`. |
 | Agent | `.claude/agents/design-review.agent.md` (Step 3) | Next gate; reviews this document and raises `DR-###` findings. |
 | Agent | `.claude/agents/planner.agent.md` (Step 4) | Confirms `impl-plan.md` against this document; the existing `TASK-001`–`TASK-015` plan already covers the implemented code — see [Assumptions and Constraints](#assumptions-and-constraints). |
@@ -373,10 +380,12 @@ the system under test is an externally operated site.
   passing (7 `ConfigReaderTest` + 1 Cucumber scenario, 4 steps), with the Step 6 code
   review (`TASK-013`) finding 0 Blocker/0 Major issues. **No architectural or code
   change is required by this Step 2 rerun** — this document records and confirms the
-  as-built design against the freshly re-derived `requirements.md` (commit `172ef30`),
-  which did not change `FR-001`'s or `AC-001`'s substance from the prior approved
-  version (commit `3acb3f5` / `c018952`), only its wording, its § Out of Scope
-  elaboration, and its § Open Questions framing.
+  as-built design against the current `requirements1.md` (commit `877552a`), which
+  relocated `FR-001`/`AC-001` verbatim and unrenumbered from the superseded
+  single-file `requirements.md` (commit `172ef30`) and did not change either
+  requirement's substance from the prior approved version (commit `3acb3f5` /
+  `c018952`), only file naming, its § Out of Scope elaboration, and its § Open
+  Questions framing.
 - `AD-001`–`AD-007` decision IDs are **reused, not renumbered**, from the prior
   architecture run (`3749dea`), per the `sdlc-traceability` never-renumber rule: the
   existing code's Javadoc already cites these IDs (e.g. `LoginPage.java`,
@@ -399,7 +408,7 @@ the system under test is an externally operated site.
 | --- | --- | --- | --- |
 | Third-party demo-site markup change breaks an `FR-001` locator since the last verified run (`83fbab3`) | Medium | High — `@TS_LOG_001` would fail with no product defect | Locators are confined to `LoginPage`, so a fix is one-file; the independent per-control check (`AD-006`) names exactly which control broke. Step 7 (Verify) re-running `mvn test` is the detection mechanism — no change needed here. |
 | Demo site unreachable, slow, or rate-limiting | Medium | High — suite cannot run | Page-load and explicit-wait timeouts from `config.properties` fail fast with a clear message; failure screenshot distinguishes "site down" from "control missing". No mitigation for sustained outage (accepted: no stub layer). |
-| `NFR-002` is cited by convention (`.claude/CLAUDE.md`, implemented in `ConfigReader`) but not defined in any approved requirement | Confirmed | Medium — a requirement implied by code/config exists with no measurable acceptance criterion, so Step 7 cannot verify it against an approved artifact | Carried forward unresolved from the prior pipeline run's `design-review.md` (`DR-001`) and from the fresh `requirements.md`'s own § Open Questions (commit `172ef30`). Accepted as an inherited convention for this rerun; final choice of amending `requirements.md` remains escalated to the user — see [Open Questions](#open-questions). |
+| `NFR-002` is cited by convention (`.claude/CLAUDE.md`, implemented in `ConfigReader`) but not defined in any approved requirement | Confirmed | Medium — a requirement implied by code/config exists with no measurable acceptance criterion, so Step 7 cannot verify it against an approved artifact | Carried forward unresolved from the prior pipeline run's `design-review.md` (`DR-001`) and from `requirements1.md`'s own § Open Questions (commit `877552a`). Accepted as an inherited convention for this rerun; final choice of amending `requirements1.md` remains escalated to the user — see [Open Questions](#open-questions). |
 | Browser auto-update outpaces the cached driver binary | Low | Medium | WebDriverManager resolves matching binaries per run; `DriverManager` logs the browser and quits a half-initialized session. |
 | Parallelism is designed for (`ThreadLocal`) but not enabled by the chosen runner | Medium | Low-Medium — misleading capacity expectations if assumed active | Documented explicitly in Scalability: the JUnit 4 runner and default Surefire config do not execute scenarios in parallel. |
 | `artifacts/impl-plan.md`'s `TASK-013`–`TASK-015` status fields previously read "Not started" even though `artifacts/ORCHESTRATION_LOG.md` already recorded Steps 6/7/8 `✅ Approved` and PR #2 was already open on GitHub | Resolved | Low-Medium (materialized as a fix, not left outstanding) | Flagged by Step 3 (`artifacts/design-review.md` `DR-010`); corrected by the Planner Agent's Step 4 run (commit `bc3e8b7`) to `Status: Done` with commit/evidence citations, independently re-confirmed by Step 3's second pass (2026-12-08). No further action needed. |
@@ -409,15 +418,15 @@ the system under test is an externally operated site.
 - **Is `NFR-002` (HTTPS transport) a real, approved non-functional requirement, or
   only a project convention?** `.claude/CLAUDE.md` describes an HTTPS fail-closed
   guard and labels it `NFR-002`; `ConfigReader` already implements and
-  `ConfigReaderTest` already unit-tests it. But `artifacts/requirements.md` (commit
-  `172ef30`) mentions `NFR-002` only in § Out of Scope and § Open Questions as an
+  `ConfigReaderTest` already unit-tests it. But `artifacts/requirements1.md` (commit
+  `877552a`) mentions `NFR-002` only in § Out of Scope and § Open Questions as an
   explicitly unresolved, non-blocking item carried forward from the prior pipeline
   run — there is no `NFR-002` statement, measurable target, or acceptance criterion in
   any approved artifact, and no `NFR-001` exists. This document adopts the guard as an
   already-implemented design convention (`AD-004`) but does not treat `FR-001` as
   depending on it, and cannot itself define or approve `NFR-002`. **Escalated to the
   user, same disposition as the prior pipeline run:** either (a) a future Step 1
-  revision adds a measurable `NFR-002` statement to `requirements.md`, or (b) the
+  revision adds a measurable `NFR-002` statement to `requirements1.md`, or (b) the
   convention is formally confirmed as intentionally out of scope of the requirements
   artifact. Non-blocking for `FR-001`/`AC-001`, which need no HTTPS-specific
   verification of their own. **Ruled by Step 3** (`artifacts/design-review.md`
